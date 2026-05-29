@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sacco-management
+    env: node
+    plan: free
+
+    buildCommand: |
+      npm install
+      npm run build
+
+    startCommand: npx tsx server.ts
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: JWT_SECRET
+        value: sacco-production-secret-2026
+
+    autoDeploy: true
